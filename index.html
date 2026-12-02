@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="利益単価を変えると、売る個数と作業時間はどう変わる？ぴーこの無料シミュレーターで、あなたのせどりを見直そう。ログイン不要。入力値の送信・保存なし。">
+  <meta name="theme-color" content="#164B85">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>薄利多売脱却シミュレーター｜ぴーこのせどり便利ツール</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#inputs">入力へ進む</a>
+  <header class="site-header"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">p.</span><span>ぴーこの<span class="brand-bottom">せどり便利ツール</span></span></a><span class="header-note">毎日のせどりに、<br>小さな発見を。</span></header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="pill">無料で使える</span> SELL SMART, LIVE MORE.</p>
+      <h1 id="page-title">薄利多売脱却<span>シミュレーター</span></h1>
+      <p class="lead catchphrase"><span>もっと少なく売って、</span><span>同じだけ稼ぐ。</span></p>
+      <p class="intro-subtitle">1個あたりの利益が変わると、売る個数や働く時間はどれくらい変わる？</p>
+      <p class="privacy"><span aria-hidden="true">✓</span> ログイン不要 <span aria-hidden="true">／</span> 入力した数値の送信・保存なし</p>
+    </section>
+    <div class="workspace">
+      <section id="inputs" class="input-panel panel" aria-labelledby="input-title">
+        <div class="section-heading"><h2 id="input-title">あなたのせどり事情を教えて</h2><span class="mini-badge">入力</span></div>
+        <p class="helper">数字を変えると、結果がすぐに変わります。</p>
+        <p id="profit-help" class="helper profit-help">ここでの利益は、売値から仕入れ代・手数料・送料・梱包費を引いた金額です。</p>
+        <form id="calculator" novalidate autocomplete="off">
+          <label for="target">毎月いくら稼ぎたい？</label>
+          <div class="input-unit target-input"><input id="target" name="target" type="number" inputmode="numeric" min="1" max="100000000" step="1" value="300000" aria-describedby="target-error"><span>円 / 月</span></div>
+          <p class="error" id="target-error"></p>
+          <div class="presets" role="group" aria-label="目標月利のプリセット"><button type="button" data-target="100000" aria-pressed="false">10万円</button><button type="button" data-target="300000" aria-pressed="true">30万円</button><button type="button" data-target="500000" aria-pressed="false">50万円</button></div>
+          <fieldset><legend><span class="legend-dot before-dot"></span>今の稼ぎ方</legend>
+            <label for="beforeProfit">1個売ると平均いくら儲かる？</label><div class="input-unit"><input id="beforeProfit" name="beforeProfit" type="number" inputmode="numeric" min="1" max="100000000" step="1" value="1500" aria-describedby="profit-help beforeProfit-error"><span>円 / 個</span></div><p class="error" id="beforeProfit-error"></p>
+            <label for="beforeMinutes">1個売るのに何分かかる？</label><div class="input-unit"><input id="beforeMinutes" name="beforeMinutes" type="number" inputmode="decimal" min="0" max="100000" step="0.1" value="20" aria-describedby="beforeMinutes-error"><span>分 / 個</span></div><p class="error" id="beforeMinutes-error"></p>
+          </fieldset>
+          <fieldset class="after-field"><legend><span class="legend-dot after-dot"></span>理想の稼ぎ方</legend>
+            <label for="afterProfit">1個売っていくら儲けたい？</label><div class="input-unit"><input id="afterProfit" name="afterProfit" type="number" inputmode="numeric" min="1" max="100000000" step="1" value="5000" aria-describedby="profit-help afterProfit-error"><span>円 / 個</span></div><p class="error" id="afterProfit-error"></p>
+            <label for="afterMinutes">1個売るのに何分かかりそう？</label><div class="input-unit"><input id="afterMinutes" name="afterMinutes" type="number" inputmode="decimal" min="0" max="100000" step="0.1" value="20" aria-describedby="afterMinutes-error"><span>分 / 個</span></div><p class="error" id="afterMinutes-error"></p>
+          </fieldset>
+          <p class="helper">作業時間は、仕入れ・撮影・出品・梱包など、1個にかかる時間の合計を入れてね。</p>
+          <button class="reset" type="reset">最初の数字に戻す</button>
+        </form>
+      </section>
+      <section class="results" aria-labelledby="result-title">
+        <div class="section-heading result-heading"><h2 id="result-title">働き方、どれくらい変わる？</h2><span class="mini-badge">試算結果</span></div>
+        <p id="invalid-notice" class="invalid-notice" hidden>入力内容を確認してください。すべての項目が有効になると結果を表示します。</p>
+        <noscript><p class="invalid-notice">このシミュレーターにはJavaScriptが必要です。ブラウザの設定で有効にしてください。</p></noscript>
+        <div id="result-content" hidden>
+          <section class="impact-card" aria-label="売る個数の変化">
+            <div class="impact-top"><span id="target-caption"></span><span class="spark" aria-hidden="true">✳</span></div>
+            <p class="impact-label" id="count-label">今より毎月</p>
+            <p class="impact-number"><strong id="count-delta"></strong><span>個</span><b id="count-direction"></b></p>
+            <p class="impact-bottom"><span id="rate-badge"></span><span id="count-path"></span></p>
+          </section>
+          <div class="time-grid"><section class="time-card panel"><h3 id="month-label">毎月これだけ時間が浮く！</h3><p><strong id="month-hours"></strong><span>時間</span></p><span id="month-days" class="day-note"></span><span id="month-direction" class="small-note"></span></section><section class="time-card panel annual"><h3 id="annual-label">1年間ならこんなに！</h3><p><strong id="annual-hours"></strong><span>時間</span></p><span id="annual-days" class="day-note"></span><span class="small-note">月間の変化 × 12か月</span></section></div>
+          <div class="comparison-grid">
+            <section class="comparison before-card panel"><h3>今の稼ぎ方 <span>BEFORE</span></h3><dl><div class="main-stat"><dt>1ヶ月に売る個数</dt><dd><strong id="before-count"></strong> 個</dd></div><div><dt>1日平均何個売る？</dt><dd><b id="before-daily"></b> 個</dd></div><div><dt>1ヶ月に働く時間</dt><dd><b id="before-hours"></b> 時間</dd></div><div><dt>せどり時給（試算）</dt><dd><b id="before-hourly"></b><span id="before-hourly-unit"> 円/時</span></dd></div></dl></section>
+            <section class="comparison after-card panel"><h3>理想の稼ぎ方 <span>AFTER</span></h3><dl><div class="main-stat"><dt>1ヶ月に売る個数</dt><dd><strong id="after-count"></strong> 個</dd></div><div><dt>1日平均何個売る？</dt><dd><b id="after-daily"></b> 個</dd></div><div><dt>1ヶ月に働く時間</dt><dd><b id="after-hours"></b> 時間</dd></div><div><dt>せどり時給（試算）</dt><dd><b id="after-hourly"></b><span id="after-hourly-unit"> 円/時</span></dd></div></dl></section>
+          </div>
+          <p id="hourly-ratio" class="hourly-ratio"></p><p id="hourly-note" class="helper" hidden>作業時間が0分のため、時給と改善倍率は計算できません。</p>
+          <section class="chart panel" aria-labelledby="chart-title"><div class="section-heading"><h3 id="chart-title">売る個数はこんなに変わる！</h3><span class="small-note">月間 / 個</span></div><div class="bar-row"><span>いま</span><div class="bar-track"><div id="before-bar" class="bar before-bar"></div></div><b id="before-bar-value"></b></div><div class="bar-row"><span>これから</span><div class="bar-track"><div id="after-bar" class="bar after-bar"></div></div><b id="after-bar-value"></b></div><p class="helper">棒の長さは、売る個数の比率を表しています。</p></section>
+        </div>
+        <p id="live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+      </section>
+    </div>
+    <section class="life-message"><h2><span>もっと働くことだけが、</span><span>稼ぐ方法じゃない。</span></h2><p>利益を増やそうとすると、つい仕入れや出品の数を増やそうとしてしまいます。</p><p>でも、1個あたりの利益を見直すだけでも、働き方は変わります。</p><p>浮いた時間で、もっとリサーチするのもよし。好きなことをするのもよし。</p><p>自分がどんな働き方をしたいのか、考えるきっかけにしてみてくださいね。</p></section>
+    <aside class="notes" aria-labelledby="notes-title"><h2 id="notes-title">数字の先の、働き方も大切に。</h2><p>この結果は、売る個数を基準とした試算です。売れ残り・固定費・仕入れ資金などは含みません。利益単価だけでなく、在庫回転率と資金効率もあわせて考えてみてね。</p><details><summary>計算方法と入力について</summary><ul><li>1ヶ月に売る個数：目標月利 ÷ 平均利益単価（小数点以下を切り上げ）</li><li>1日あたりの平均売る個数：1ヶ月に売る個数 ÷ 30日</li><li>1ヶ月に働く時間：1ヶ月に売る個数 × 1個あたりの作業時間 ÷ 60分</li><li>売る個数の削減率：（改善前 − 改善後）÷ 改善前 × 100</li><li>年間削減時間：月間削減時間 × 12か月</li><li>せどり時給（試算）：目標月利 ÷ 1ヶ月に働く時間。販売数の切り上げで生じる目標超過分は含みません。</li><li>日数は24時間を1日として換算しています（勤務日数ではありません）。せどり時給の改善倍率は、理想の時給 ÷ 今の時給。作業時間が0分の場合、その時給と改善倍率は「計算できません」と表示します。</li><li>計算は丸める前の値で行い、個数以外の表示は最大で小数第1位まで丸めます。小さな変化は「0.1未満」と表示します。</li><li>金額は1〜100,000,000円の整数、時間は0〜100,000分（小数第1位まで）で入力できます。</li></ul></details><p class="privacy-note">入力値はこの画面内だけで計算します。外部送信・ブラウザへの保存は行いません。再読み込みすると初期値に戻ります。</p></aside>
+    <section class="tool-note"><span class="brand-icon" aria-hidden="true">p.</span><div><h2>せどりを、もっと自分らしく。</h2><p>ぴーこのせどり便利ツールは、日々の「ちょっと困った」を助ける道具箱。<br>これからも、役立つツールを増やしていきます。</p></div></section>
+  </main>
+  <footer>ぴーこのせどり便利ツール</footer>
+</body>
+</html>
